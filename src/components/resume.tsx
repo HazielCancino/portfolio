@@ -11,10 +11,10 @@ export function Resume() {
     title: "Haziel's Resume",
     description: 'Full Stack Developer • AI Specialist',
     fileType: 'PDF',
-    lastUpdated: 'March 2025',
+    lastUpdated: 'September 2025',
     fileSize: '0.5 MB',
-    previewImageSrc: '/resume_giraud_preview.png',
-    downloadUrl: '/resume_giraud.pdf',
+    previewImageSrc: '/resume_haziel_preview.png',
+    downloadUrl: '/resume_haziel.pdf',
   };
 
   const handleDownload = () => {

@@ -30,14 +30,14 @@ export const metadata: Metadata = {
   authors: [
     {
       name: "Haziel",
-      url: "https://Haziel.fr",
+      url: "https://Haziel.dev",
     },
   ],
   creator: "Haziel",
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://Haziel.fr",
+    url: "https://Haziel.dev",
     title: "Haziel Portfolio",
     description: "Interactive portfolio with an AI-powered Memoji that answers questions about me",
     siteName: "Haziel Portfolio",
