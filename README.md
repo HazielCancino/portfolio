@@ -3,7 +3,7 @@
 # World's first AI portfolio 🤖✨  
 
 **Static portfolios are dead.**  
-So I built [https://hazcancino.mx](https://hazcancino.mx)  
+So I built [https://haziel.dev](https://haziel.dev)  
 
 Instead of making you scroll endlessly, my portfolio adapts to *you*.  
 Ask a question — my AI avatar replies instantly.
@@ -19,7 +19,7 @@ Ask a question — my AI avatar replies instantly.
 This is not a portfolio.  
 It’s a **conversation tailored to your curiosity**.
 
-➡️ **Try it now:** [https://hazcancino.mx](https://hazcancino.mx)  
+➡️ **Try it now:** [https://haziel.dev](https://haziel.dev) 
 *What will you ask?*
 
 ## 🚀 How to run
