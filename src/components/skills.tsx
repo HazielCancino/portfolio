@@ -20,7 +20,7 @@ const Skills = () => {
         'TipTap',
         'Vercel AI SDK',
       ],
-      color: 'bg-blue-50 text-blue-600 border border-blue-200',
+      color: 'bg-blue-50 text-blue-600 border border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800',
     },
     {
       category: 'Backend, Data & DevOps',
@@ -41,7 +41,7 @@ const Skills = () => {
         'C / C++',
         'Java',
       ],
-      color: 'bg-emerald-50 text-emerald-600 border border-emerald-200',
+      color: 'bg-emerald-50 text-emerald-600 border border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
     },
     {
       category: 'Enterprise & Automation',
@@ -54,13 +54,13 @@ const Skills = () => {
         'SAP SolMan / ChaRM',
         'IT Governance & Change Management',
       ],
-      color: 'bg-sky-50 text-sky-700 border border-sky-200',
+      color: 'bg-sky-50 text-sky-700 border border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800',
     },
     {
       category: 'Design & Creative Tools',
       icon: <PenTool className="h-5 w-5" />,
       skills: ['Figma', 'DaVinci Resolve', 'Illustrator', 'Canva', 'Keynote'],
-      color: 'bg-indigo-50 text-indigo-600 border border-indigo-200',
+      color: 'bg-indigo-50 text-indigo-600 border border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800',
     },
     {
       category: 'Soft Skills',
@@ -74,7 +74,7 @@ const Skills = () => {
         'Creativity',
         'Focus',
       ],
-      color: 'bg-amber-50 text-amber-600 border border-amber-200',
+      color: 'bg-amber-50 text-amber-600 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800',
     },
     {
       category: 'AI & ML Engineering',
@@ -91,7 +91,7 @@ const Skills = () => {
         'Hugging Face',
         'Ollama',
       ],
-      color: 'bg-purple-50 text-purple-600 border border-purple-200',
+      color: 'bg-purple-50 text-purple-600 border border-purple-200 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-800',
     },
   ];
 

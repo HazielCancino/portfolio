@@ -27,7 +27,7 @@ export default function WelcomeModal({ trigger }: WelcomeModalProps) {
   const defaultTrigger = (
     <Button
       variant="ghost"
-      className="h-auto w-auto cursor-pointer rounded-2xl bg-white/30 p-3 shadow-lg backdrop-blur-lg hover:bg-white/60 focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0"
+      className="h-auto w-auto cursor-pointer rounded-2xl bg-white/30 p-3 shadow-lg backdrop-blur-lg hover:bg-white/60 focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 dark:bg-neutral-900/60 dark:hover:bg-neutral-800/80"
       onClick={() => setIsOpen(true)}
     >
       <Image
@@ -35,7 +35,7 @@ export default function WelcomeModal({ trigger }: WelcomeModalProps) {
         width={100}
         height={100}
         alt="Logo"
-        className="w-6 md:w-8"
+        className="w-6 md:w-8 dark:invert"
       />
       <span className="sr-only">About Haziel</span>
     </Button>
@@ -78,7 +78,7 @@ export default function WelcomeModal({ trigger }: WelcomeModalProps) {
               <Button
                 variant="ghost"
                 size="icon"
-                className="sticky top-0 right-0 cursor-pointer rounded-full bg-black p-2 text-white hover:bg-black/90 hover:text-white"
+                className="sticky top-0 right-0 cursor-pointer rounded-full bg-black p-2 text-white hover:bg-black/90 hover:text-white dark:bg-white dark:text-black dark:hover:bg-neutral-200 dark:hover:text-black"
                 onClick={() => setIsOpen(false)}
               >
                 <X className="h-6 w-6" />
