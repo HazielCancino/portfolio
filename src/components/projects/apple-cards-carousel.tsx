@@ -335,7 +335,7 @@ export const BlurImage = ({
       height={height}
       loading="lazy"
       decoding="async"
-      unoptimized={typeof src === 'string' && src.endsWith('.gif')}
+      unoptimized={typeof src === 'string' && src.toLowerCase().endsWith('.gif')}
       alt={alt ? alt : 'Background of a beautiful view'}
       {...rest}
     />

@@ -28,7 +28,24 @@ const PROJECT_CONTENT = [
         url: 'https://github.com/HazielCancino/nuclear-outages-pipeline',
       },
     ],
-    images: [],
+    images: [
+      {
+        src: '/nuclearpreview.gif',
+        alt: 'Nuclear Outages Dashboard animated walkthrough',
+      },
+      {
+        src: '/nuclear-chart.png',
+        alt: 'Nuclear Outages daily trend chart',
+      },
+      {
+        src: '/nuclear-swagger.png',
+        alt: 'Nuclear Outages FastAPI OpenAPI docs',
+      },
+      {
+        src: '/nuclear-er-diagram.png',
+        alt: 'Nuclear Outages DuckDB schema diagram',
+      },
+    ],
   },
   {
     title: 'Narrative Forge',
@@ -66,6 +83,10 @@ const PROJECT_CONTENT = [
     ],
     images: [
       {
+        src: '/canvaspreview.gif',
+        alt: 'Canvas Journal interactive canvas walkthrough',
+      },
+      {
         src: '/canvas1.png',
         alt: 'Canvas Journal light canvas mood board',
       },
@@ -89,16 +110,8 @@ const PROJECT_CONTENT = [
     ],
     images: [
       {
-        src: '/librarian1.png',
-        alt: 'Model Librarian grid view',
-      },
-      {
-        src: '/librarian2.png',
-        alt: 'Model Librarian model detail',
-      },
-      {
-        src: '/librarian3.png',
-        alt: 'Model Librarian prompt gallery',
+        src: '/librarianpreview.jpg',
+        alt: 'ComfyUI Model Librarian grid and detail view',
       },
     ],
   },
@@ -283,6 +296,7 @@ interface ProjectProps {
 
 const ProjectGalleryImage = ({ src, alt }: { src: string; alt: string }) => {
   const [failed, setFailed] = useState(false);
+  const isGif = src.toLowerCase().endsWith('.gif');
 
   if (failed) {
     return (
@@ -298,6 +312,7 @@ const ProjectGalleryImage = ({ src, alt }: { src: string; alt: string }) => {
         src={src}
         alt={alt}
         fill
+        unoptimized={isGif}
         className="object-cover transition-transform"
         onError={() => setFailed(true)}
       />
@@ -390,30 +405,18 @@ const ProjectContent = ({ project }: { project: ProjectProps }) => {
   );
 };
 
-// Main data export
+// Main data export — projects with previews first; Canvas Journal 4th
 export const data = [
-  {
-    category: 'Creative Tool',
-    title: 'Canvas Journal',
-    src: '/canvas1.png',
-    content: <ProjectContent project={{ title: 'Canvas Journal' }} />,
-  },
   {
     category: 'Data Engineering',
     title: 'Nuclear Outages Pipeline',
-    src: '/nuclearpreview.png',
+    src: '/nuclearpreview.gif',
     content: <ProjectContent project={{ title: 'Nuclear Outages Pipeline' }} />,
-  },
-  {
-    category: 'AI Project',
-    title: 'Narrative Forge',
-    src: '/narrativepreview.png',
-    content: <ProjectContent project={{ title: 'Narrative Forge' }} />,
   },
   {
     category: 'AI Tool',
     title: 'Model Librarian',
-    src: '/librarianpreview.png',
+    src: '/librarianpreview.jpg',
     content: <ProjectContent project={{ title: 'Model Librarian' }} />,
   },
   {
@@ -421,6 +424,12 @@ export const data = [
     title: 'Defai',
     src: '/defaipreview.png',
     content: <ProjectContent project={{ title: 'Defai' }} />,
+  },
+  {
+    category: 'Creative Tool',
+    title: 'Canvas Journal',
+    src: '/canvaspreview.gif',
+    content: <ProjectContent project={{ title: 'Canvas Journal' }} />,
   },
   {
     category: 'Business Intelligence',
@@ -451,5 +460,11 @@ export const data = [
     title: 'YouBot',
     src: '/youbotpreview.png',
     content: <ProjectContent project={{ title: 'YouBot' }} />,
+  },
+  {
+    category: 'AI Project',
+    title: 'Narrative Forge',
+    src: '/narrativepreview.png',
+    content: <ProjectContent project={{ title: 'Narrative Forge' }} />,
   },
 ];
