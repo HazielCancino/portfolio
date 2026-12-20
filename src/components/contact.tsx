@@ -13,7 +13,7 @@ export function Contact() {
     socials: [
       {
         name: 'LinkedIn',
-        url: 'www.linkedin.com/in/haziel-cancino-',
+        url: 'https://www.linkedin.com/in/haziel-cancino-',
       },
       {
         name: 'Youtube',

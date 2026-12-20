@@ -2,18 +2,16 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDownToLine, Download, Eye, File } from 'lucide-react';
-import Image from 'next/image';
+import { Download } from 'lucide-react';
 
 export function Resume() {
   // Resume details
   const resumeDetails = {
     title: "Haziel's Resume",
-    description: 'Full Stack Developer • AI Specialist',
+    description: 'Software Engineer • Full-Stack, Applied AI & Enterprise Automation',
     fileType: 'PDF',
-    lastUpdated: 'September 2025',
-    fileSize: '0.5 MB',
-    previewImageSrc: '/resume_haziel_preview.png',
+    lastUpdated: 'December 2026',
+    fileSize: '0.3 MB',
     downloadUrl: '/resume_haziel.pdf',
   };
 

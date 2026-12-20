@@ -3,23 +3,22 @@ import { z } from 'zod';
 
 export const getInternship = tool({
   description:
-    "Gives a summary of what kind of internship I'm looking for, plus my contact info and how to reach me. Use this tool when the user asks about my internship search or how to contact me for opportunities.",
+    'Gives a summary of my current experience, career focus, and how to reach me. Use this tool when the user asks about my experience, availability, or hiring opportunities.',
   parameters: z.object({}),
   execute: async () => {
-    return `Here’s what I’m looking for 👇
+    return `Here’s where I’m at & what I’m open to 👇
 
-- 📅 **Duration**: 6-month internship starting **September 2025**
-- 🌍 *🌍 **Location**: Open to opportunities in **Mexico**, **United States**, or **Remote**
-- 🧑‍💻 **Focus**: Full-stack development, AI integration, software engineering, technical support
-- 🛠️ **Stack**: Python, JavaScript/React, Node.js, SQL, Electron, Tailwind CSS, GPT, RAG, etc.
-- 💼 **Visa**: Based in México 🇲🇽 - open to J-1 sponsorship for US opportunities
-- ✅ **What I bring**: Real experience with secure on-prem GPTs (Lighton), deepsearch engines, custom RAG tools, **Bilingual** communication skills.
-- 🔥 I move fast, learn faster, and I’m HUNGRYYYYY for big challenges
+- 🏢 **Current Role**: IT Release Management & Automation Trainee at **Tenaris TAMSA** (Oct 2026 – Present)
+- 🌍 **Location**: Based in **Veracruz, Mexico** — open to **Mexico**, **US**, or **Remote** opportunities
+- 🧑‍💻 **Focus**: Full-Stack Engineering, Applied AI, Data Pipelines & Enterprise Automation
+- 🛠️ **Stack**: Python, TypeScript, React, Next.js, FastAPI, DuckDB, PostgreSQL, Azure DevOps, Power Automate, Office Scripts, LLM APIs
+- ✅ **What I bring**: Enterprise change-control automation, end-to-end LLM products, tested data pipelines, and **C1 Bilingual** communication skills
+- 🔥 I move fast, ship tested code, and I’m HUNGRYYYYY for big challenges
 
 📬 **Contact me** via:
 - Email: hazcancino@gmail.com
-- LinkedIn: [linkedin.com/in/haziel-cancino](www.linkedin.com/in/haziel-cancino-)
-- GitHub: [github.com/hazielcancino](https://github.com/HazielCancino)
+- LinkedIn: [linkedin.com/in/haziel-cancino](https://www.linkedin.com/in/haziel-cancino-)
+- GitHub: [github.com/HazielCancino](https://github.com/HazielCancino)
 
 Let's build cool things together ✌️
     `;

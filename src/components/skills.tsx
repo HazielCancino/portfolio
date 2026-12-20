@@ -3,7 +3,7 @@
 import { Badge } from '@/components/ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { motion } from 'framer-motion';
-import { Code, Cpu, PenTool, Users } from 'lucide-react';
+import { Code, Cpu, PenTool, Users, Workflow } from 'lucide-react';
 
 const Skills = () => {
   const skillsData = [
@@ -11,39 +11,55 @@ const Skills = () => {
       category: 'Frontend Development',
       icon: <Code className="h-5 w-5" />,
       skills: [
-        'HTML',
-        'CSS',
-        'JavaScript/TypeScript',
-        'Tailwind CSS',
-        'Bootstrap',
-        'Next.js',
+        'HTML/CSS',
+        'JavaScript',
+        'TypeScript',
         'React',
+        'Next.js',
+        'Tailwind CSS',
+        'TipTap',
         'Vercel AI SDK',
-        'Gsap',
       ],
       color: 'bg-blue-50 text-blue-600 border border-blue-200',
     },
     {
-      category: 'Backend & Systems',
+      category: 'Backend, Data & DevOps',
       icon: <Cpu className="h-5 w-5" />,
       skills: [
-        'Unix',
-        'C',
-        'C++',
         'Python',
-        'Typescript',
-        'Git',
-        'GitHub',
-        'Docker',
-        'GCP',
+        'Node.js',
+        'FastAPI',
+        'Django',
+        'SQL',
         'PostgreSQL',
+        'DuckDB',
+        'Supabase',
+        'Docker',
+        'Git',
+        'GitHub Actions',
+        'Linux',
+        'C / C++',
+        'Java',
       ],
       color: 'bg-emerald-50 text-emerald-600 border border-emerald-200',
     },
     {
+      category: 'Enterprise & Automation',
+      icon: <Workflow className="h-5 w-5" />,
+      skills: [
+        'Azure DevOps',
+        'Power Automate',
+        'Office Scripts',
+        'SharePoint',
+        'SAP SolMan / ChaRM',
+        'IT Governance & Change Management',
+      ],
+      color: 'bg-sky-50 text-sky-700 border border-sky-200',
+    },
+    {
       category: 'Design & Creative Tools',
       icon: <PenTool className="h-5 w-5" />,
-      skills: ['Figma', 'Davinci Code', 'Illustrator', 'Canva', 'Keynote'],
+      skills: ['Figma', 'DaVinci Resolve', 'Illustrator', 'Canva', 'Keynote'],
       color: 'bg-indigo-50 text-indigo-600 border border-indigo-200',
     },
     {
@@ -61,20 +77,19 @@ const Skills = () => {
       color: 'bg-amber-50 text-amber-600 border border-amber-200',
     },
     {
-      category: 'AI & Fullstack Engineering',
+      category: 'AI & ML Engineering',
       icon: <Cpu className="h-5 w-5" />,
       skills: [
-        'LLM Providers (ChatGPT, Whisper, Groq, Mistral & Claude)',
-        'AI Agents',
-        'Prompt engineering',
-        'Vector databases (Weaviate, Pinecone)',
-        'RAG (Retrieval-Augmented Generation)',
-        'Tool routing & calling',
-        'Hugging Face Transformers',
+        'OpenAI API',
+        'Claude API',
+        'Google Gemini',
+        'LiteLLM',
         'Vercel AI SDK',
-        'Supabase',
-        'Prisma',
-        'Next.js',
+        'AI Agents & Tool Calling',
+        'RAG (Retrieval-Augmented Generation)',
+        'Prompt Engineering',
+        'Hugging Face',
+        'Ollama',
       ],
       color: 'bg-purple-50 text-purple-600 border border-purple-200',
     },
@@ -158,7 +173,7 @@ const Skills = () => {
                         transition: { duration: 0.2 },
                       }}
                     >
-                      <Badge className={`border px-3 py-1.5 font-normal`}>
+                      <Badge className={`px-3 py-1.5 font-normal ${section.color}`}>
                         {skill}
                       </Badge>
                     </motion.div>

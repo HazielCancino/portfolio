@@ -11,7 +11,7 @@ const Sports = () => {
       caption: 'I have been playing basketball since young age and is my favorite sport',
     },
     {
-      src: '/levens.JPEG',
+      src: '/levens.jpg',
       alt: 'Garfield at the tv',
       caption: 'I enjoy too much watching movies and series with people',
     },

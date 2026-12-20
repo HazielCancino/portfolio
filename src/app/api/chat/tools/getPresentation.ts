@@ -8,7 +8,7 @@ export const getPresentation = tool({
   execute: async () => {
     return {
       presentation:
-        "I'm Haziel Cancino, a software developer from México with a passion for AI tools and practical coding solutions. I specialize in Python and JavaScript, and I love working on projects that combine AI with real-world applications.",
+        "I'm Haziel Cancino, a Computer Science graduate and Software Engineer from Veracruz, Mexico specializing in Full-Stack development, Applied AI, and Enterprise Automation (currently IT Release Management & Automation Trainee at Tenaris TAMSA).",
     };
   },
 });

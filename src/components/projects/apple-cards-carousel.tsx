@@ -276,7 +276,7 @@ export const Card = ({
         {/*<div className="absolute inset-0 z-20 cursor-pointer bg-black/20 hover:bg-black/2" />*/}
         <div className="relative z-40 p-8">
           <motion.p
-            layoutId={layout ? `category-${card.category}` : undefined}
+            layoutId={layout ? `category-${card.title}` : undefined}
             className="text-left font-sans text-sm font-medium text-white md:text-base"
           >
             {card.category}
@@ -308,6 +308,19 @@ export const BlurImage = ({
   ...rest
 }: ImageProps) => {
   const [isLoading, setLoading] = useState(true);
+  const [hasError, setHasError] = useState(false);
+
+  if (hasError) {
+    return (
+      <div
+        className={cn(
+          'bg-gradient-to-br from-neutral-800 via-neutral-900 to-black',
+          className
+        )}
+      />
+    );
+  }
+
   return (
     <Image
       className={cn(
@@ -316,12 +329,13 @@ export const BlurImage = ({
         className
       )}
       onLoad={() => setLoading(false)}
+      onError={() => setHasError(true)}
       src={src}
       width={width}
       height={height}
       loading="lazy"
       decoding="async"
-      blurDataURL={typeof src === 'string' ? src : undefined}
+      unoptimized={typeof src === 'string' && src.endsWith('.gif')}
       alt={alt ? alt : 'Background of a beautiful view'}
       {...rest}
     />

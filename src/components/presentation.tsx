@@ -4,15 +4,24 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import React from 'react';
 
+const getCurrentAge = () => {
+  const today = new Date();
+  let age = today.getFullYear() - 2004;
+  if (today.getMonth() < 5 || (today.getMonth() === 5 && today.getDate() < 25)) {
+    age -= 1;
+  }
+  return age;
+};
+
 export function Presentation() {
   // Personal information
   const profile = {
     name: 'Haziel Cancino',
-    age: '21 years old',
+    age: `${getCurrentAge()} years old`,
     location: 'Veracruz, Mexico',
     // Add a newline character after the emoji
     description:
-      "Hey 👋\nI'm Haziel also known as Haz. I'm a developer specializing in AI at Universidad de Oriente. I'm passionate about AI, tech, Entrepreneurship and SaaS tech.",
+      "Hey 👋\nI'm Haziel, a Computer Science graduate and Software Engineer in Veracruz, Mexico specializing in Full-Stack development, Applied AI, and Enterprise Automation — currently working in IT Release Management & Automation at Tenaris TAMSA.",
     src: '/profil-haziel.png',
     fallbackSrc:
       'https://images.unsplash.com/photo-1610216705422-caa3fcb6d158?q=80&w=3560&auto=format&fit=crop&ixlib=rb-4.0.3',
@@ -71,7 +80,7 @@ export function Presentation() {
         </div>
 
         {/* Text content section */}
-        <div className="flex flex-col space-y">
+        <div className="flex flex-col space-y-2">
           <motion.div
             initial="hidden"
             animate="visible"
@@ -103,7 +112,7 @@ export function Presentation() {
             transition={{ delay: 0.6, duration: 0.5 }}
             className="mt-4 flex flex-wrap gap-2"
           >
-            {['AI', 'Developer', 'Universidad de Oriente', 'Sport', 'SaaS Builder'].map(
+            {['Software Engineer', 'Applied AI', 'Enterprise Automation', 'Tenaris TAMSA', 'SaaS Builder'].map(
               (tag) => (
                 <span
                   key={tag}

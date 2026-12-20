@@ -33,7 +33,7 @@ const InternshipCard = () => {
               Haziel Cancino
             </h2>
             <p className="text-muted-foreground text-sm">
-              Intership Application
+              Software Engineer • Full-Stack & Applied AI
             </p>
           </div>
         </div>
@@ -55,9 +55,9 @@ const InternshipCard = () => {
         <div className="flex items-start gap-3">
           <CalendarDays className="mt-1 h-5 w-5 text-blue-500" />
           <div>
-            <p className="text-foreground text-sm font-medium">Duration</p>
+            <p className="text-foreground text-sm font-medium">Current Role</p>
             <p className="text-muted-foreground text-sm">
-              6 months – starting September 2025 (fall 2025)
+              IT Release Management & Automation Trainee — Tenaris TAMSA (Oct 2026 – Present)
             </p>
           </div>
         </div>
@@ -66,7 +66,7 @@ const InternshipCard = () => {
           <div>
             <p className="text-foreground text-sm font-medium">Location</p>
             <p className="text-muted-foreground text-sm">
-              Preferably San Francisco 🇺🇸
+              Veracruz, Mexico 🇲🇽 (Open to Remote / US / MX)
             </p>
           </div>
         </div>
@@ -78,16 +78,16 @@ const InternshipCard = () => {
             <p className="text-foreground text-sm font-medium">Tech stack</p>
             <div className="text-muted-foreground grid grid-cols-1 gap-y-1 text-sm sm:grid-cols-2">
               <ul className="decoration-none list-disc pl-4">
-                <li>Python, Next.js, TypeScript, Tailwind CSS</li>
-                <li>Vercel AI SDK, Supabase, Prisma</li>
-                <li>OpenAI, Mistral, Claude, Whisper</li>
-                <li>Prompt engineering, fine-tuning</li>
+                <li>Python, TypeScript, React, Next.js, FastAPI</li>
+                <li>Node.js, PostgreSQL, DuckDB, Supabase</li>
+                <li>OpenAI, Claude, Gemini, LiteLLM, Vercel AI SDK</li>
+                <li>Pytest, GitHub Actions CI, node:test</li>
               </ul>
               <ul className="list-disc pl-4">
-                <li>Weaviate, Pinecone, vector DBs</li>
-                <li>Hugging Face Transformers</li>
-                <li>Tool routing, calling, RAG</li>
-                <li>Hackathons + AI agent workflows</li>
+                <li>Azure DevOps, Power Automate, Office Scripts</li>
+                <li>SAP SolMan / ChaRM & Change Governance</li>
+                <li>RAG pipelines, Tool calling & AI Agents</li>
+                <li>Docker, Linux, Tailwind CSS</li>
                 <li>
                   <a
                     href="/chat?query=What%20are%20your%20skills%3F%20Give%20me%20a%20list%20of%20your%20soft%20and%20hard%20skills."
@@ -108,9 +108,10 @@ const InternshipCard = () => {
           What I bring
         </p>
         <p className="text-foreground text-sm">
-          Real-world AI dev experience from Mexico (MCP, secure GPTs, RAG
-          pipelines). <br /> <br /> I ship fast, and love
-          building useful things that actually work.
+          Enterprise automation experience at Tenaris TAMSA (Azure DevOps,
+          Power Automate, Office Scripts, SAP ChaRM) combined with full-stack
+          and applied AI engineering. <br /> <br /> I ship tested, reliable
+          software fast and love building practical tools that actually work.
         </p>
       </div>
 

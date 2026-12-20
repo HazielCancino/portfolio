@@ -100,8 +100,13 @@ function GithubButton({
   // Fetch stars from GitHub API
   useEffect(() => {
     fetch('/api/github-stars')
-      .then((res) => res.json())
-      .then((data) => setTargetStars(data.stars));
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (data && typeof data.stars === 'number') {
+          setTargetStars(data.stars);
+        }
+      })
+      .catch(() => {});
   }, []);
 
   const startAnimation = useCallback(() => {
