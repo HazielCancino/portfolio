@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/theme-provider";
+import { LanguageProvider } from "@/components/language-provider";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
@@ -56,7 +57,7 @@ export const metadata: Metadata = {
       }
     ],
     shortcut: "/favicon.svg?v=2",
-    apple: "/apple-touch-icon.svg?v=2",
+    apple: "/favicon.svg?v=2",
   },
 };
 
@@ -83,10 +84,12 @@ export default function RootLayout({
           enableSystem={true}
           disableTransitionOnChange
         >
-          <main className="flex min-h-screen flex-col">
-            {children}
-          </main>
-          <Toaster />
+          <LanguageProvider>
+            <main className="flex min-h-screen flex-col">
+              {children}
+            </main>
+            <Toaster />
+          </LanguageProvider>
         </ThemeProvider>
         <Analytics />
       </body>

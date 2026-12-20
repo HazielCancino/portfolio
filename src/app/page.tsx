@@ -1,9 +1,11 @@
 'use client';
 
 import FluidCursor from '@/components/FluidCursor';
+import { useLanguage } from '@/components/language-provider';
+import LanguageToggle from '@/components/language-toggle';
+import ThemeToggle from '@/components/theme-toggle';
 import { Button } from '@/components/ui/button';
 import { GithubButton } from '@/components/ui/github-button';
-import ThemeToggle from '@/components/theme-toggle';
 import WelcomeModal from '@/components/welcome-modal';
 import { motion } from 'framer-motion';
 import {
@@ -18,33 +20,59 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
-/* ---------- quick-question data ---------- */
-const questions = {
-  Me: 'Who are you? I want to know more about you.',
-  Projects: 'What are your projects? What are you working on right now?',
-  Skills: 'What are your skills? Give me a list of your soft and hard skills.',
-  Fun: 'What’s the craziest thing you’ve ever done? What are your hobbies?',
-  Contact: 'How can I contact you?',
+const questionsByLang = {
+  en: {
+    Me: 'Who are you? I want to know more about you.',
+    Projects: 'What are your projects? What are you working on right now?',
+    Skills: 'What are your skills? Give me a list of your soft and hard skills.',
+    Fun: 'What’s the craziest thing you’ve ever done? What are your hobbies?',
+    Contact: 'How can I contact you?',
+  },
+  es: {
+    Me: '¿Quién eres? Quiero saber más sobre ti.',
+    Projects: '¿Cuáles son tus proyectos? ¿En qué estás trabajando ahora?',
+    Skills: '¿Cuáles son tus habilidades? Dame tu stack técnico y habilidades blandas.',
+    Fun: '¿Qué es lo más loco que has hecho? ¿Cuáles son tus pasatiempos?',
+    Contact: '¿Cómo puedo contactarte?',
+  },
 } as const;
 
 const questionConfig = [
-  { key: 'Me', color: '#329696', icon: Laugh },
-  { key: 'Projects', color: '#3E9858', icon: BriefcaseBusiness },
-  { key: 'Skills', color: '#856ED9', icon: Layers },
-  { key: 'Fun', color: '#B95F9D', icon: PartyPopper },
-  { key: 'Contact', color: '#C19433', icon: UserRoundSearch },
+  { key: 'Me', labelEn: 'Me', labelEs: 'Sobre mí', color: '#329696', icon: Laugh },
+  {
+    key: 'Projects',
+    labelEn: 'Projects',
+    labelEs: 'Proyectos',
+    color: '#3E9858',
+    icon: BriefcaseBusiness,
+  },
+  {
+    key: 'Skills',
+    labelEn: 'Skills',
+    labelEs: 'Habilidades',
+    color: '#856ED9',
+    icon: Layers,
+  },
+  { key: 'Fun', labelEn: 'Fun', labelEs: 'Diversión', color: '#B95F9D', icon: PartyPopper },
+  {
+    key: 'Contact',
+    labelEn: 'Contact',
+    labelEs: 'Contacto',
+    color: '#C19433',
+    icon: UserRoundSearch,
+  },
 ] as const;
 
-/* ---------- component ---------- */
 export default function Home() {
   const [input, setInput] = useState('');
   const router = useRouter();
   const inputRef = useRef<HTMLInputElement>(null);
+  const { language } = useLanguage();
+  const isEs = language === 'es';
 
   const goToChat = (query: string) =>
     router.push(`/chat?query=${encodeURIComponent(query)}`);
 
-  /* hero animations (unchanged) */
   const topElementVariants = {
     hidden: { opacity: 0, y: -60 },
     visible: {
@@ -63,7 +91,6 @@ export default function Home() {
   };
 
   useEffect(() => {
-    // Preload chat assets in the background
     const landingImg = new window.Image();
     landingImg.src = '/landing-memojis.png';
 
@@ -83,11 +110,11 @@ export default function Home() {
         </div>
       </div>
 
-      {/* GitHub button + Theme toggle */}
+      {/* Top-right controls */}
       <div className="absolute top-6 right-8 z-20 flex items-center gap-2">
+        <LanguageToggle />
         <ThemeToggle />
         <GithubButton
-          //targetStars={68}
           animationDuration={1.5}
           label="Star"
           size={'sm'}
@@ -97,15 +124,20 @@ export default function Home() {
 
       <div className="absolute top-6 left-6 z-20">
         <button
-          onClick={() => goToChat('Tell me about your current experience and availability.')}
+          onClick={() =>
+            goToChat(
+              isEs
+                ? 'Cuéntame sobre tu experiencia actual y disponibilidad.'
+                : 'Tell me about your current experience and availability.'
+            )
+          }
           className="relative flex cursor-pointer items-center gap-2 rounded-full border bg-white/30 px-4 py-1.5 text-sm font-medium text-black shadow-md backdrop-blur-lg transition hover:bg-white/60 dark:border-white dark:text-white dark:hover:bg-neutral-800"
         >
-          {/* Green pulse dot */}
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75"></span>
             <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500"></span>
           </span>
-          Looking for a talent?
+          {isEs ? '¿Buscas talento?' : 'Looking for a talent?'}
         </button>
       </div>
 
@@ -121,10 +153,10 @@ export default function Home() {
         </div>
 
         <h2 className="text-secondary-foreground mt-1 text-xl font-semibold md:text-2xl">
-          Hey, I'm Haziel 👋
+          {isEs ? 'Hola, soy Haziel 👋' : "Hey, I'm Haziel 👋"}
         </h2>
         <h1 className="text-4xl font-bold sm:text-5xl md:text-6xl lg:text-7xl">
-          AI Portfolio
+          {isEs ? 'Portafolio IA' : 'AI Portfolio'}
         </h1>
       </motion.div>
 
@@ -147,7 +179,6 @@ export default function Home() {
         animate="visible"
         className="z-10 mt-4 flex w-full flex-col items-center justify-center md:px-0"
       >
-        {/* free-form question */}
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -161,32 +192,34 @@ export default function Home() {
               type="text"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask me anything…"
+              placeholder={isEs ? 'Pregúntame lo que sea…' : 'Ask me anything…'}
               className="w-full border-none bg-transparent text-base text-neutral-800 placeholder:text-neutral-500 focus:outline-none dark:text-neutral-200 dark:placeholder:text-neutral-500"
             />
             <button
               type="submit"
               disabled={!input.trim()}
-              aria-label="Submit question"
+              aria-label={isEs ? 'Enviar pregunta' : 'Submit question'}
               className="flex items-center justify-center rounded-full bg-[#0171E3] p-2.5 text-white transition-colors hover:bg-blue-600 disabled:opacity-70 dark:bg-blue-600 dark:hover:bg-blue-700"
             >
-              <ArrowRight  className="h-5 w-5" />
+              <ArrowRight className="h-5 w-5" />
             </button>
           </div>
         </form>
 
         {/* quick-question grid */}
         <div className="mt-4 grid w-full max-w-2xl grid-cols-1 gap-3 sm:grid-cols-3 md:grid-cols-5">
-          {questionConfig.map(({ key, color, icon: Icon }) => (
+          {questionConfig.map(({ key, labelEn, labelEs, color, icon: Icon }) => (
             <Button
               key={key}
-              onClick={() => goToChat(questions[key])}
+              onClick={() => goToChat(questionsByLang[language][key])}
               variant="outline"
               className="border-border hover:bg-border/30 aspect-square w-full cursor-pointer rounded-2xl border bg-white/30 py-8 shadow-none backdrop-blur-lg active:scale-95 md:p-10 dark:border-neutral-800 dark:bg-neutral-900/50 dark:hover:bg-neutral-800/70"
             >
               <div className="flex h-full flex-col items-center justify-center gap-1 text-gray-700 dark:text-neutral-200">
                 <Icon size={22} strokeWidth={2} color={color} />
-                <span className="text-xs font-medium sm:text-sm">{key}</span>
+                <span className="text-xs font-medium sm:text-sm">
+                  {isEs ? labelEs : labelEn}
+                </span>
               </div>
             </Button>
           ))}

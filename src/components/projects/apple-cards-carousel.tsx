@@ -21,6 +21,8 @@ type Card = {
   title: string;
   category: string;
   content: React.ReactNode;
+  isIcon?: boolean;
+  iconBgClassName?: string;
 };
 
 export const CarouselContext = createContext<{
@@ -54,7 +56,7 @@ export const Carousel = ({
     if (carouselRef.current) {
       const { scrollLeft, scrollWidth, clientWidth } = carouselRef.current;
       setCanScrollLeft(scrollLeft > 0);
-      setCanScrollRight(scrollLeft < scrollWidth - clientWidth);
+      setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 2);
     }
   };
 
@@ -270,9 +272,17 @@ export const Card = ({
       <motion.button
         layoutId={layout ? `card-${card.title}` : undefined}
         onClick={handleOpen}
-        className="relative z-10 flex h-80 w-56 flex-col items-start justify-start overflow-hidden rounded-3xl bg-gray-100 dark:bg-neutral-900"
+        className={cn(
+          'relative z-10 flex h-80 w-56 flex-col items-start justify-start overflow-hidden rounded-3xl',
+          card.iconBgClassName || 'bg-gray-100 dark:bg-neutral-900'
+        )}
       >
-        <div className="absolute inset-x-0 top-0 z-30 h-full cursor-pointer bg-gradient-to-b from-black hover:scale-110 via-transparent to-transparent" />
+        <div
+          className={cn(
+            'via-transparent to-transparent absolute inset-x-0 top-0 z-30 h-full cursor-pointer bg-gradient-to-b hover:scale-110',
+            card.isIcon ? 'from-black/85' : 'from-black'
+          )}
+        />
         {/*<div className="absolute inset-0 z-20 cursor-pointer bg-black/20 hover:bg-black/2" />*/}
         <div className="relative z-40 p-8">
           <motion.p
@@ -292,7 +302,10 @@ export const Card = ({
           src={card.src}
           alt={card.title}
           fill
-          className="absolute inset-0 z-10 object-cover"
+          className={cn(
+            'absolute inset-0 z-10',
+            card.isIcon ? 'object-contain p-5 pt-24' : 'object-cover'
+          )}
         />
       </motion.button>
     </>
@@ -310,7 +323,7 @@ export const BlurImage = ({
   const [isLoading, setLoading] = useState(true);
   const [hasError, setHasError] = useState(false);
 
-  if (hasError) {
+  if (!src || hasError) {
     return (
       <div
         className={cn(

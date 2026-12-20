@@ -3,14 +3,20 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Download } from 'lucide-react';
+import { useLanguage } from './language-provider';
 
 export function Resume() {
+  const { language } = useLanguage();
+  const isEs = language === 'es';
+
   // Resume details
   const resumeDetails = {
-    title: "Haziel's Resume",
-    description: 'Software Engineer • Full-Stack, Applied AI & Enterprise Automation',
+    title: isEs ? 'CV de Haziel' : "Haziel's Resume",
+    description: isEs
+      ? 'Ingeniero de Software • Full-Stack, IA Aplicada y Automatización'
+      : 'Software Engineer • Full-Stack, Applied AI & Enterprise Automation',
     fileType: 'PDF',
-    lastUpdated: 'December 2026',
+    lastUpdated: isEs ? 'Diciembre 2026' : 'December 2026',
     fileSize: '0.3 MB',
     downloadUrl: '/resume_haziel.pdf',
   };

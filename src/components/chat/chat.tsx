@@ -16,7 +16,9 @@ import {
   ChatBubbleMessage,
 } from '@/components/ui/chat/chat-bubble';
 import WelcomeModal from '@/components/welcome-modal';
-import { Info } from 'lucide-react';
+import { History, Info } from 'lucide-react';
+import { useLanguage } from '../language-provider';
+import LanguageToggle from '../language-toggle';
 import { GithubButton } from '../ui/github-button';
 import ThemeToggle from '../theme-toggle';
 import HelperBoost from './HelperBoost';
@@ -109,11 +111,15 @@ const MOTION_CONFIG = {
 
 const Chat = () => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const searchParams = useSearchParams();
   const initialQuery = searchParams.get('query');
   const [autoSubmitted, setAutoSubmitted] = useState(false);
   const [loadingSubmit, setLoadingSubmit] = useState(false);
   const [isTalking, setIsTalking] = useState(false);
+  const [showHistory, setShowHistory] = useState(false);
+  const { language } = useLanguage();
+  const isEs = language === 'es';
 
   const {
     messages,
@@ -128,6 +134,7 @@ const Chat = () => {
     addToolResult,
     append,
   } = useChat({
+    body: { language },
     onResponse: (response) => {
       if (response) {
         setLoadingSubmit(false);
@@ -152,7 +159,7 @@ const Chat = () => {
       if (videoRef.current) {
         videoRef.current.pause();
       }
-      console.error('Chat error:', error.message, error.cause);
+      console.warn('Chat error:', error.message, error.cause);
       toast.error(`Error: ${error.message}`);
     },
     onToolCall: (tool) => {
@@ -261,11 +268,41 @@ const Chat = () => {
   const isEmptyState =
     !currentAIMessage && !latestUserMessage && !loadingSubmit;
 
+  useEffect(() => {
+    if (showHistory) {
+      messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, [showHistory, messages.length]);
+
   // Calculate header height based on hasActiveTool
-  const headerHeight = hasActiveTool ? 100 : 180;
+  const headerHeight = showHistory ? 130 : hasActiveTool ? 100 : 180;
 
   return (
     <div className="relative h-screen overflow-hidden">
+      {messages.length > 0 && (
+        <div className="absolute top-6 left-4 z-51 sm:left-6">
+          <button
+            type="button"
+            onClick={() => setShowHistory((prev) => !prev)}
+            className="flex cursor-pointer items-center gap-1.5 rounded-full border border-neutral-200 bg-white/70 px-2.5 py-1.5 text-xs font-medium text-neutral-800 shadow-xs backdrop-blur-lg transition hover:bg-white sm:px-3 dark:border-neutral-700 dark:bg-neutral-900/70 dark:text-neutral-100 dark:hover:bg-neutral-800"
+          >
+            <History className="h-3.5 w-3.5" />
+            <span className="hidden sm:inline">
+              {showHistory
+                ? isEs
+                  ? 'Vista enfoque'
+                  : 'Focus view'
+                : isEs
+                  ? `Historial (${messages.length})`
+                  : `History (${messages.length})`}
+            </span>
+            <span className="sm:hidden">
+              {showHistory ? (isEs ? 'Enfoque' : 'Focus') : messages.length}
+            </span>
+          </button>
+        </div>
+      )}
+
       <div className="absolute top-6 right-8 z-51 flex items-center justify-center gap-2">
         <WelcomeModal
           trigger={
@@ -274,6 +311,7 @@ const Chat = () => {
             </div>
           }
         />
+        <LanguageToggle />
         <ThemeToggle />
         <div className="">
           <GithubButton
@@ -301,7 +339,7 @@ const Chat = () => {
           </div>
 
           <AnimatePresence>
-            {latestUserMessage && !currentAIMessage && (
+            {!showHistory && latestUserMessage && !currentAIMessage && (
               <motion.div
                 {...MOTION_CONFIG}
                 className="mx-auto flex max-w-3xl px-4"
@@ -338,6 +376,41 @@ const Chat = () => {
               >
                 <ChatLanding submitQuery={submitQuery} />
               </motion.div>
+            ) : showHistory ? (
+              <div key="history" className="space-y-6 pb-8">
+                {messages.map((msg, idx) =>
+                  msg.role === 'user' ? (
+                    <div key={msg.id || idx} className="flex justify-end px-4">
+                      <ChatBubble variant="sent">
+                        <ChatBubbleMessage>
+                          <ChatMessageContent
+                            message={msg}
+                            isLast={idx === messages.length - 1}
+                            isLoading={false}
+                            reload={() => Promise.resolve(null)}
+                          />
+                        </ChatBubbleMessage>
+                      </ChatBubble>
+                    </div>
+                  ) : (
+                    <SimplifiedChatView
+                      key={msg.id || idx}
+                      message={msg}
+                      isLoading={isLoading && idx === messages.length - 1}
+                      reload={reload}
+                      addToolResult={addToolResult}
+                    />
+                  )
+                )}
+                {loadingSubmit && (
+                  <div className="px-4">
+                    <ChatBubble variant="received">
+                      <ChatBubbleMessage isLoading />
+                    </ChatBubble>
+                  </div>
+                )}
+                <div ref={messagesEndRef} />
+              </div>
             ) : currentAIMessage ? (
               <div className="pb-4">
                 <SimplifiedChatView
@@ -374,6 +447,7 @@ const Chat = () => {
               isLoading={isLoading}
               stop={handleStop}
               isToolInProgress={isToolInProgress}
+              setInput={setInput}
             />
           </div>
         </div>

@@ -1,4 +1,13 @@
-export async function GET() {
+export async function GET(req: Request) {
+  const { searchParams } = new URL(req.url);
+  const requestedRepo = searchParams.get('repo')?.trim();
+
+  // Only allow fetching public repos owned by HazielCancino
+  const repoSlug =
+    requestedRepo && /^HazielCancino\/[A-Za-z0-9._-]+$/.test(requestedRepo)
+      ? requestedRepo
+      : 'HazielCancino/portfolio';
+
   const headers: HeadersInit = {
     Accept: 'application/vnd.github+json',
   };
@@ -8,21 +17,28 @@ export async function GET() {
   }
 
   try {
-    const res = await fetch(
-      'https://api.github.com/repos/HazielCancino/portfolio',
-      {
-        headers,
-        next: { revalidate: 3600 },
-      }
-    );
+    const res = await fetch(`https://api.github.com/repos/${repoSlug}`, {
+      headers,
+      next: { revalidate: 3600 },
+    });
 
     if (!res.ok) {
-      return Response.json({ stars: 0 }, { status: 200 });
+      return Response.json(
+        { stars: 0, updatedAt: null, language: null },
+        { status: 200 }
+      );
     }
 
     const data = await res.json();
-    return Response.json({ stars: data.stargazers_count ?? 0 });
+    return Response.json({
+      stars: data.stargazers_count ?? 0,
+      updatedAt: data.pushed_at ?? data.updated_at ?? null,
+      language: data.language ?? null,
+    });
   } catch {
-    return Response.json({ stars: 0 }, { status: 200 });
+    return Response.json(
+      { stars: 0, updatedAt: null, language: null },
+      { status: 200 }
+    );
   }
 }

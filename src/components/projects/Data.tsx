@@ -1,8 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import { ChevronRight, Link } from 'lucide-react';
-import { useState } from 'react';
+import { ChevronRight, Link, Star } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { Separator } from '@/components/ui/separator';
 
 // Enhanced project content array with all projects
@@ -10,18 +10,31 @@ const PROJECT_CONTENT = [
   {
     title: 'Nuclear Outages Pipeline',
     description:
-      'End-to-end data pipeline for U.S. Nuclear Power Plant Outages built for the Arkham Technologies technical assessment. Extracts incremental EIA API data to Parquet, queries with DuckDB predicate pushdown, and serves a React dashboard via FastAPI with Pydantic validation, exponential-backoff retries, architecture tradeoff documentation, and 63 automated tests (pytest, TestClient, respx) backed by GitHub Actions CI (ruff, mypy).',
+      'Built in 4 calendar days (Mar 17–20, 2026, ahead of a 7-day plan) for the Arkham Technologies technical assessment. Extracts 7,018 historical U.S. nuclear outage records from the EIA Open Data API into Parquet, queries them via DuckDB predicate pushdown (OUTAGE_DAILY + OUTAGE_SUMMARY_VIEW), and serves a React + Vite + Tailwind dashboard through a 4-endpoint FastAPI service with 63 automated backend tests and green CI (ruff, mypy).',
+    highlights: [
+      'Adapted the DuckDB schema (OUTAGE_DAILY + OUTAGE_SUMMARY_VIEW) after discovering the live EIA API returned national aggregates (outage, percentOutage) rather than per-plant docs.',
+      'Fail-fast EIAAuthError on 401/403 with SecretStr config masking keys in logs and Tenacity retries scoped strictly to 5xx and timeouts; POST /refresh returns 202 Accepted for background extraction.',
+      '63 pytest tests combining respx HTTP mocks with real DuckDB queries over temporary Parquet fixtures (hand-verifiable 6-row dataset + pytest.approx) and a fixed FastAPI() lifespan/route-registration bug.',
+      'React + TypeScript + Vite dashboard with Axios undefined parameter handling (avoiding Pydantic 422 on empty date_from), KPI cards, daily trend chart, and Vite dev proxy.',
+    ],
     techStack: [
       'Python',
       'FastAPI',
       'DuckDB',
       'Parquet',
       'React',
+      'TypeScript',
+      'Vite',
+      'TailwindCSS',
       'Pydantic',
+      'Tenacity',
       'pytest',
+      'respx',
+      'mypy',
+      'ruff',
       'GitHub Actions',
     ],
-    date: '2026',
+    date: 'Mar 2026',
     links: [
       {
         name: 'GitHub',
@@ -320,9 +333,40 @@ const ProjectGalleryImage = ({ src, alt }: { src: string; alt: string }) => {
   );
 };
 
+interface GitHubMeta {
+  stars: number;
+  updatedAt: string | null;
+  language: string | null;
+}
+
+const extractGitHubRepoSlug = (links?: { name: string; url: string }[]) => {
+  const gh = links?.find((l) => l.url.includes('github.com/'));
+  if (!gh) return null;
+  const match = gh.url.match(/github\.com\/([^/]+\/[^/?#]+)/i);
+  return match ? match[1].replace(/\.git$/, '') : null;
+};
+
 const ProjectContent = ({ project }: { project: ProjectProps }) => {
   // Find the matching project data
   const projectData = PROJECT_CONTENT.find((p) => p.title === project.title);
+  const [repoMeta, setRepoMeta] = useState<GitHubMeta | null>(null);
+  const repoSlug = extractGitHubRepoSlug(projectData?.links);
+
+  useEffect(() => {
+    if (!repoSlug) return;
+    let cancelled = false;
+    fetch(`/api/github-stars?repo=${encodeURIComponent(repoSlug)}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((json) => {
+        if (!cancelled && json) {
+          setRepoMeta(json);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, [repoSlug]);
 
   if (!projectData) {
     return <div>Project details not available</div>;
@@ -333,13 +377,55 @@ const ProjectContent = ({ project }: { project: ProjectProps }) => {
       {/* Header section with description */}
       <div className="rounded-3xl bg-[#F5F5F7] p-8 dark:bg-[#1D1D1F]">
         <div className="space-y-6">
-          <div className="flex items-center gap-2 text-sm text-neutral-500 dark:text-neutral-400">
+          <div className="flex flex-wrap items-center gap-3 text-sm text-neutral-500 dark:text-neutral-400">
             <span>{projectData.date}</span>
+            {repoMeta?.language && (
+              <>
+                <span>•</span>
+                <span>{repoMeta.language}</span>
+              </>
+            )}
+            {repoMeta && repoMeta.stars > 0 && (
+              <>
+                <span>•</span>
+                <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400">
+                  <Star className="h-3.5 w-3.5 fill-current" />
+                  {repoMeta.stars}
+                </span>
+              </>
+            )}
+            {repoMeta?.updatedAt && (
+              <>
+                <span>•</span>
+                <span>
+                  Updated{' '}
+                  {new Date(repoMeta.updatedAt).toLocaleDateString('en-US', {
+                    month: 'short',
+                    year: 'numeric',
+                  })}
+                </span>
+              </>
+            )}
           </div>
 
           <p className="text-secondary-foreground font-sans text-base leading-relaxed md:text-lg">
             {projectData.description}
           </p>
+
+          {'highlights' in projectData &&
+            Array.isArray(projectData.highlights) &&
+            projectData.highlights.length > 0 && (
+              <div className="pt-2">
+                <h3 className="mb-2 text-sm tracking-wide text-neutral-500 uppercase dark:text-neutral-400">
+                  Engineering Highlights
+                </h3>
+                <ul className="text-secondary-foreground list-disc space-y-2 pl-5 text-sm leading-relaxed md:text-base">
+                  {projectData.highlights.map((item, idx) => (
+                    <li key={idx}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
           {/* Tech stack */}
           <div className="pt-4">
@@ -405,66 +491,82 @@ const ProjectContent = ({ project }: { project: ProjectProps }) => {
   );
 };
 
-// Main data export — projects with previews first; Canvas Journal 4th
+// Main data export — Nuclear Outages 1st, Datai & Defai 2nd/3rd, Canvas Journal 4th, Model Librarian 5th
 export const data = [
   {
     category: 'Data Engineering',
+    tags: ['data', 'systems'],
     title: 'Nuclear Outages Pipeline',
-    src: '/nuclearpreview.gif',
+    src: '/nuclear-icon.png',
+    isIcon: true,
+    iconBgClassName: 'bg-white',
     content: <ProjectContent project={{ title: 'Nuclear Outages Pipeline' }} />,
   },
   {
-    category: 'AI Tool',
-    title: 'Model Librarian',
-    src: '/librarianpreview.jpg',
-    content: <ProjectContent project={{ title: 'Model Librarian' }} />,
+    category: 'Business Intelligence',
+    tags: ['ai', 'data'],
+    title: 'Datai',
+    src: '/dataipreview.png',
+    content: <ProjectContent project={{ title: 'Datai' }} />,
   },
   {
     category: 'AI Project',
+    tags: ['ai'],
     title: 'Defai',
     src: '/defaipreview.png',
     content: <ProjectContent project={{ title: 'Defai' }} />,
   },
   {
     category: 'Creative Tool',
+    tags: ['tools'],
     title: 'Canvas Journal',
-    src: '/canvaspreview.gif',
+    src: '/canvas-icon.jpg',
+    isIcon: true,
+    iconBgClassName: 'bg-black',
     content: <ProjectContent project={{ title: 'Canvas Journal' }} />,
   },
   {
-    category: 'Business Intelligence',
-    title: 'Datai',
-    src: '/dataipreview.png',
-    content: <ProjectContent project={{ title: 'Datai' }} />,
+    category: 'AI Tool',
+    tags: ['ai', 'tools'],
+    title: 'Model Librarian',
+    src: '/librarian-icon.png',
+    isIcon: true,
+    iconBgClassName: 'bg-[#0B0E11]',
+    content: <ProjectContent project={{ title: 'Model Librarian' }} />,
   },
   {
     category: 'Fun Tool',
+    tags: ['tools'],
     title: 'Rrate',
     src: '/ratepreview.png',
     content: <ProjectContent project={{ title: 'Rrate' }} />,
   },
   {
     category: 'Game Project',
+    tags: ['systems'],
     title: '3d Pong Game',
     src: '/transcendancepreview.png',
     content: <ProjectContent project={{ title: '3d Pong Game' }} />,
   },
   {
     category: 'Shell Project',
+    tags: ['systems'],
     title: 'Minishell',
     src: '/minishellpreview.png',
     content: <ProjectContent project={{ title: 'Minishell' }} />,
   },
   {
     category: 'Automation',
+    tags: ['tools', 'systems'],
     title: 'YouBot',
     src: '/youbotpreview.png',
     content: <ProjectContent project={{ title: 'YouBot' }} />,
   },
   {
     category: 'AI Project',
+    tags: ['ai', 'tools'],
     title: 'Narrative Forge',
-    src: '/narrativepreview.png',
+    src: '',
     content: <ProjectContent project={{ title: 'Narrative Forge' }} />,
   },
 ];

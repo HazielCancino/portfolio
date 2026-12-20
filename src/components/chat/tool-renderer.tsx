@@ -1,7 +1,9 @@
 // src/components/chat/tool-renderer.tsx
 import { Contact } from '../contact';
 import Crazy from '../crazy';
+import ExperienceCard from '../experience';
 import InternshipCard from '../InternshipCard';
+import JobFitCard, { JobFitResult } from '../job-fit';
 import { Presentation } from '../presentation';
 import AllProjects from '../projects/AllProjects';
 import Resume from '../resume';
@@ -83,6 +85,20 @@ export default function ToolRenderer({
             return (
               <div key={toolCallId} className="w-full rounded-lg">
                 <InternshipCard />
+              </div>
+            );
+
+          case 'getExperience':
+            return (
+              <div key={toolCallId} className="w-full rounded-lg">
+                <ExperienceCard />
+              </div>
+            );
+
+          case 'analyzeJobFit':
+            return (
+              <div key={toolCallId} className="w-full rounded-lg">
+                <JobFitCard result={tool.result as JobFitResult | undefined} />
               </div>
             );
 
