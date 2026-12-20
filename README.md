@@ -22,6 +22,13 @@ It’s a **conversation tailored to your curiosity**.
 ➡️ **Try it now:** [https://haziel.dev](https://haziel.dev) 
 *What will you ask?*
 
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 15 (App Router), React 19, TypeScript
+- **Styling & Motion**: Tailwind CSS v4, shadcn/ui, Framer Motion
+- **AI & Tool Calling**: Vercel AI SDK (`ai` v4) + Google Gemini (`@ai-sdk/google`, default `gemini-3.5-flash-lite`), with a built-in deterministic offline fallback if no API key is configured
+- **Interactive Tool Cards**: Renders live React views for projects, downloadable PDF resume, skills, experience, hobbies, and contact links
+
 ## 🚀 How to run
 
 Want to run this project locally? Here's what you need:
@@ -29,13 +36,13 @@ Want to run this project locally? Here's what you need:
 ### Prerequisites
 - **Node.js** (v18 or higher)
 - **pnpm** package manager
-- **OpenAI API token** (for AI chat functionality)
-- **GitHub token** (for GitHub integration features)
+- **Google Gemini API key** *(optional — free tier via Google AI Studio; without a key the chat runs in offline fallback mode)*
+- **GitHub token** *(optional — increases GitHub API rate limits for the star button)*
 
 ### Setup
 1. **Clone the repository**
    ```bash
-   git clone <your-repo-url>
+   git clone https://github.com/HazielCancino/portfolio.git
    cd portfolio
    ```
 
@@ -45,9 +52,10 @@ Want to run this project locally? Here's what you need:
    ```
 
 3. **Environment variables**
-   Create a `.env` file in the root directory:
+   Copy `.env.example` to `.env` in the root directory and fill in your key:
    ```env
-   OPENAI_API_KEY=your_openai_api_key_here
+   GOOGLE_GENERATIVE_AI_API_KEY=your_gemini_api_key_here
+   GEMINI_MODEL=gemini-3.5-flash-lite
    GITHUB_TOKEN=your_github_token_here
    ```
 
@@ -60,8 +68,8 @@ Want to run this project locally? Here's what you need:
    Navigate to `http://localhost:3000`
 
 ### Getting your **tokens**
-- **OpenAI API Key**: Get it from [platform.openai.com](https://platform.openai.com/api-keys)
-- **GitHub Token**: Generate one at [github.com/settings/tokens](https://github.com/settings/personal-access-tokens) with repo access
+- **Google Gemini API Key**: Get a free-tier key from [aistudio.google.com](https://aistudio.google.com/apikey)
+- **GitHub Token**: Generate one at [github.com/settings/personal-access-tokens](https://github.com/settings/personal-access-tokens) (optional for public repos)
 
 
 
